@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFFCF6">
+<title>福祿壽組放鬆之旅｜宜蘭太平山 2天1夜</title>
+<style>
+:root{--bg:#FFFCF6;--ink:#3E3A39;--muted:#81766f;--line:#eadfd5;--coral:#F2A497;--coral-pale:#fbe6e1;--yellow:#FED27A;--mint:#B0DA C5;--mint:#B0DAC5;--blue:#B0DAE6;--white:#fff;--shadow:0 5px 18px #60452b12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:960px;margin:auto;padding-bottom:86px}
+.hero{padding:24px 18px 18px;background:linear-gradient(135deg,#f7d9d1,#fff0cc 52%,#dcefe6);border-radius:0 0 28px 28px}
+.eyebrow{font-size:11px;letter-spacing:1.5px;font-weight:850;color:#80685f}.hero h1{font-size:clamp(26px,6vw,37px);line-height:1.2;margin:9px 0}.hero p{font-size:14px;margin:8px 0 15px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#ffffffc9;border:1px solid #fff;border-radius:15px;padding:9px;text-align:center;font-size:12px}.stat b{display:block;font-size:16px}
+.notice{background:#fff9e9;border:1px solid #f1dfb7;border-radius:15px;padding:11px 13px;margin-top:12px;font-size:13px}
+nav{position:sticky;top:0;z-index:10;display:flex;gap:6px;padding:9px 10px;overflow:auto;background:#fffcf6ee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav button{white-space:nowrap;border:2px solid transparent;border-radius:20px;padding:8px 12px;background:#f0ebe4;color:var(--ink);font-size:12px;font-weight:800}
+nav button.active{background:var(--coral-pale);border-color:var(--ink)}
+main{padding:14px}.page{display:none}.page.active{display:block}h2{font-size:21px;margin:8px 0 4px}h3{font-size:16px;margin:0 0 6px}.sub{font-size:13px;color:var(--muted);margin:0 0 13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card,.tile{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}.tile{border:0;text-align:left;min-height:110px;color:var(--ink)}.tile b{display:block;margin:7px 0 3px}.tile small{color:#716860;font-size:12px}.pink{background:var(--coral-pale)}.yellow{background:#fff1cb}.mint{background:#e4f1e9}.blue{background:#e7f2f8}
+.card{margin:10px 0}.card p{font-size:14px;margin:6px 0}.tag{display:inline-block;border-radius:20px;background:#f4eee8;padding:3px 9px;font-size:11px;margin:2px;color:#77675c}.ok{background:#e4f2e8;color:#477253}.pending{background:#fff1cb;color:#8a6a22}
+.timeline{border-left:2px solid #ead7cb;margin:12px 0 12px 9px;padding-left:18px}.event{position:relative;margin:10px 0}.event:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;left:-25px;top:19px;background:var(--coral);border:3px solid var(--bg)}.time{font-size:12px;color:#a16751;font-weight:900}.event button{width:100%;text-align:left;border:1px solid var(--line);background:white;border-radius:16px;padding:12px;color:var(--ink);box-shadow:var(--shadow)}.event strong{display:block}.event small{color:var(--muted)}
+.action{display:inline-block;text-decoration:none;background:#e5f1e9;color:#315943;border-radius:22px;padding:8px 12px;font-weight:800;font-size:12px;margin:7px 5px 0 0}.action.p{background:var(--coral-pale);color:#704b43}.action.y{background:#fff1cb;color:#765b22}.map-panel{background:linear-gradient(130deg,#e5f1e9,#e9f2f9);border-radius:18px;padding:14px;margin:10px 0}.route{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.route span{background:white;border-radius:10px;padding:6px 9px;font-size:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{border:1px solid var(--line);background:white;border-radius:20px;padding:7px 11px;font-size:12px;font-weight:800}.tabs button.active{background:var(--coral-pale);border:2px solid var(--ink)}
+input,select{border:1px solid var(--line);border-radius:11px;padding:9px;background:white;color:var(--ink);width:100%;min-width:0}.row{display:grid;grid-template-columns:1fr 90px 66px;gap:7px;margin:8px 0}.expense{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #f0e9e1;padding:8px 0;font-size:13px}.expense button{background:var(--coral-pale);border:0;border-radius:16px;padding:3px 8px}
+.total{font-size:20px;font-weight:900}.muted{color:var(--muted);font-size:12px}.checklist label{display:flex;gap:9px;padding:9px 2px;border-bottom:1px solid #f0eae3;font-size:14px}.checklist input{width:auto;accent-color:#82a98d}.checklist input:checked+span{text-decoration:line-through;color:#999}
+.photo{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin:8px 0}.pill{background:#f3eee7;border-radius:12px;padding:8px;font-size:13px}
+footer{text-align:center;padding:24px;color:#968980;font-size:11px}
+@media(min-width:650px){main{padding:20px}.timeline{max-width:780px}.grid{gap:13px}}
+@media(max-width:390px){.stats{gap:5px}.stat{padding:7px 4px}.stat b{font-size:14px}.row{grid-template-columns:1fr 72px 60px}}
+</style>
+</head>
+<body><div class="shell">
+<header class="hero">
+<div class="eyebrow">FU LU SHOU · FOREST & HOT SPRING JOURNEY</div>
+<h1>福祿壽組放鬆之旅<br>宜蘭太平山 2天1夜</h1>
+<p>山林鐵道・森林步道・溫泉放鬆・三星慢遊</p>
+<div class="stats"><div class="stat"><b>2027/1/7–1/8</b>兩天一夜</div><div class="stat"><b>16 人</b>團體同行</div><div class="stat"><b>4 台車</b>自駕旅行</div></div>
+<div class="notice">📌 團長統一更新行程與費用；團員開啟同一網址即可查看最新內容。菜單尚未提供的項目會標示「待補」，不先填入未確認菜名或價格。</div>
+</header>
+<nav id="nav">
+<button class="active" data-tab="home">旅程總覽</button><button data-tab="map">地圖</button><button data-tab="d1">D1 行程</button><button data-tab="d2">D2 行程</button><button data-tab="spots">景點導覽</button><button data-tab="food">美食餐廳</button><button data-tab="hotel">住宿溫泉</button><button data-tab="photo">拍照攻略</button><button data-tab="prep">行前準備</button><button data-tab="budget">費用記帳</button><button data-tab="leader">團長提醒</button>
+</nav>
+<main>
+<section class="page active" id="home">
+<h2>這趟旅程怎麼玩？</h2><p class="sub">先到山林裡走走，再用溫泉和美食好好放鬆。</p>
+<div class="grid">
+<button class="tile pink" data-open="map">🗺️<b>地圖與四車導航</b><small>全程、D1、D2、鳩之澤周邊、天送埤周邊及四車入口</small></button>
+<button class="tile mint" data-open="d1">🚂<b>第一天｜太平山森林日</b><small>蹦蹦車、見晴步道、鳩之澤、逢春園</small></button>
+<button class="tile yellow" data-open="d2">🍁<b>第二天｜三星慢遊</b><small>大湖風景區、烤魚、安農溪、天送埤</small></button>
+<button class="tile blue" data-open="photo">📸<b>九宮格拍照攻略</b><small>兩張 Day 1 / Day 2 拍照攻略初稿</small></button>
+<button class="tile pink" data-open="food">🍡<b>美食餐廳</b><small>早餐外帶、逢春園下午茶、烤魚菜單待補</small></button>
+<button class="tile mint" data-open="budget">💰<b>預算與記帳</b><small>全團支出、每人平均、項目新增與刪除</small></button>
+</div>
+<div class="card"><h3>旅程基本資料</h3><p>日期：2027 年 1 月 7 日至 1 月 8 日｜人數：16 人｜車輛：4 台｜交通：自駕。</p><p><span class="tag ok">已提供</span> 兩日行程、照片參考及費用試算表。</p></div>
+<div class="card"><h3>重要提醒</h3><p>太平山山區天氣、步道及蹦蹦車營運可能變動；出發前須再次查詢官方公告。行程時間為團長提供的規劃，不代表現場營運保證。</p></div>
+</section>
+
+<section class="page" id="map">
+<h2>🗺️ 地圖與交通</h2><p class="sub">地圖入口均連至 Google Maps 真實地圖／導航服務。本版先提供地點及路線連結，不把插畫當作地圖。</p>
+<div class="tabs" id="mapTabs"><button class="active" data-map="all">全部</button><button data-map="d1">D1</button><button data-map="d2">D2</button><button data-map="car1">第 1 車</button><button data-map="car2">第 2 車</button><button data-map="car3">第 3 車</button><button data-map="car4">第 4 車</button></div>
+<div id="mapContent"></div>
+<div class="map-panel"><h3>鳩之澤周邊景點地圖</h3><p>查看實際地形、道路及附近地點，依現場道路管制行駛。</p><a class="action" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=鳩之澤溫泉+宜蘭">開啟鳩之澤周邊地圖 ↗</a></div>
+<div class="map-panel"><h3>天送埤周邊景點地圖</h3><p>天送埤車站、三星市區與周邊店家地圖。</p><a class="action" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=天送埤車站+宜蘭">開啟天送埤周邊地圖 ↗</a></div>
+<p class="muted">四車地圖目前提供相同當日路線的獨立導航入口；座位分車名單尚未提供，因此不先把人員分配到車輛。這不是車輛即時追蹤功能。</p>
+</section>
+
+<section class="page" id="d1"><h2>🚂 D1｜1 月 7 日・太平山森林日</h2><p class="sub">板橋出發，走訪山林鐵道與步道，晚上入住逢春園。</p><div class="timeline" id="timeline1"></div><div class="card"><h3>今晚住宿</h3><p>逢春園｜入住及下午茶 16:00；懷石料理晚餐規劃 18:00。訂房與餐食確認狀態待團長補充。</p></div><div class="card"><h3>今日提醒</h3><p>山區較冷，準備保暖外套、防滑鞋、雨具及溫泉用品。步道與蹦蹦車營運需出發前再次核實。</p></div></section>
+<section class="page" id="d2"><h2>🍁 D2｜1 月 8 日・三星慢遊</h2><p class="sub">早餐後慢慢移動，安排湖景、午餐、落羽松及天送埤。</p><div class="timeline" id="timeline2"></div><div class="card"><h3>採買清單</h3><p>何家三星蔥、羅家三星蔥、櫻桃鴨滷味｜店家營業及品項出發前確認。</p></div></section>
+
+<section class="page" id="spots"><h2>🌿 景點導覽</h2><p class="sub">景點介紹與拍照教學分開；價格、開放及營運資訊待查證後補。</p><div id="spotCards"></div></section>
+<section class="page" id="food"><h2>🍡 美食與餐廳</h2><p class="sub">已知安排先建卡；尚未收到的菜單保留待補。</p>
+<div class="card"><span class="tag ok">行程已列</span><h3>籠丹小籠湯包</h3><p>1/7 08:30 購買外帶，作為出發途中早餐。</p><a class="action" target="_blank" href="https://www.google.com/maps/search/?api=1&query=籠丹小籠湯包+宜蘭">Google Maps 導航</a></div>
+<div class="card"><span class="tag ok">行程已列</span><h3>林香游家肉粽</h3><p>1/7 08:30 順路購買肉粽外帶，品項與數量由團長現場確認。</p><a class="action" target="_blank" href="https://www.google.com/maps/search/?api=1&query=林香游家肉粽+宜蘭">Google Maps 導航</a><p class="muted">依團長提供菜單照片留存：蛋黃粽、豬肉粽、麻油雞腿粽、素食粽等品項；價格及供應狀況購買前再確認。</p></div>
+<div class="card"><span class="tag pending">餐點照片參考</span><h3>逢春園下午茶</h3><p>1/7 16:00 入住後下午茶。已收到餐點照片參考，完整品項及供應方式待逢春園確認。</p></div>
+<div class="card"><span class="tag pending">菜單待補</span><h3>食塘烤魚</h3><p>1/8 午餐預計 11:30。待團長提供菜單後，補上菜名、價格、餐點照片及團體點餐備註。</p></div>
+<div class="card"><span class="tag pending">菜單待確認</span><h3>逢春園懷石料理</h3><p>1/7 晚餐規劃 18:00；餐點內容、價格與訂位狀態待確認。</p></div>
+</section>
+<section class="page" id="hotel"><h2>🏡 住宿與溫泉</h2>
+<div class="card"><span class="tag pending">入住安排已列，訂房資料待核</span><h3>逢春園</h3><p>1/7 16:00 入住及下午茶，18:00 懷石料理晚餐規劃。</p><a class="action" target="_blank" href="https://www.google.com/maps/search/?api=1&query=逢春園+宜蘭">Google Maps 導航</a><p class="muted">地址、電話、房型、入住退房時間、設施及訂房狀態待補核。</p></div>
+<div class="card"><span class="tag ok">泡湯行程已列</span><h3>鳩之澤溫泉</h3><p>1/7 14:00–15:10 溫泉停留安排；煮玉米及溫泉蛋已取消。</p><a class="action" target="_blank" href="https://www.google.com/maps/search/?api=1&query=鳩之澤溫泉">Google Maps 導航</a></div>
+</section>
+
+<section class="page" id="photo"><h2>📸 小米 17T Pro 拍照攻略</h2><p class="sub">兩張攻略圖卡先列為設計確認稿；圖中景點照片與拍攝點仍須逐一核對實景後才作正式教學。</p>
+<div class="card"><h3>Day 1｜太平山拍照攻略</h3><p>蹦蹦車、見晴懷古步道、鳩之澤溫泉、逢春園下午茶與住宿。每個景點規劃 3 種構圖。</p><span class="tag pending">實景核對中</span></div>
+<div class="card"><h3>Day 2｜宜蘭三星拍照攻略</h3><p>大湖風景區、安農溪田心橋落羽松、天送埤文青之旅。食塘烤魚不安排拍照圖卡。</p><span class="tag pending">實景核對中</span></div>
+<div class="card"><h3>手機拍攝快速提示</h3><div class="grid"><div class="pill"><b>0.6x</b><br>大景與團體合照，注意邊緣變形</div><div class="pill"><b>1x</b><br>一般紀錄與自然人像</div><div class="pill"><b>2x</b><br>人物半身、壓縮背景</div><div class="pill"><b>5x</b><br>遠景細節，保持穩定</div></div><p>九宮格開啟後，人物可放在左／右三分線附近；先拍全景，再拍中景與特寫。光線及拍攝點依現場調整。</p></div>
+</section>
+
+<section class="page" id="prep"><h2>🎒 行前準備</h2><p class="sub">勾選只保存在目前這台手機的瀏覽器，不會自動同步給團員。</p><div class="card"><h3>衣物與用品</h3><div class="checklist" id="checklist"></div><p class="muted" id="progress">完成 0 項</p><div style="height:8px;background:#eee;border-radius:20px;overflow:hidden"><div id="bar" style="height:8px;width:0;background:#91b69b"></div></div></div></section>
+<section class="page" id="budget"><h2>💰 預算與記帳</h2><p class="sub">團長可在此裝置記錄支出；本版記帳存在目前瀏覽器，不會自動同步到團員手機。要讓團員看到更新後金額，請由團長更新網站內容。</p>
+<div class="card"><h3>預算基準</h3><p>預計 16 人同行；每人預算原則依團長提供試算表核對。表內舊試算金額待重新核算確認，暫不當作最終收費。</p><div class="grid"><div class="pill">人數<br><b>16 人</b></div><div class="pill">車輛<br><b>4 台</b></div></div></div>
+<div class="card"><h3>支出輸入（本機暫存）</h3><div class="row"><input id="expenseName" placeholder="支出項目"><input id="expenseAmt" type="number" min="0" placeholder="金額"><button class="action p" id="addExpense">新增</button></div><div id="expenseList"></div><p>累計支出：<span class="total" id="expenseTotal">NT$0</span></p><p class="muted">團長正式公布費用請更新網站的預算資料；本機暫存不會成為團員共同帳本。</p></div>
+</section>
+<section class="page" id="leader"><h2>📣 團長提醒</h2>
+<div class="card"><h3>團長統一更新</h3><p>團員不需登入或輸入資料。團長更新網站後，所有團員重新開啟同一網址即可看到最新行程及費用內容。</p></div>
+<div class="card"><h3>待確認事項</h3><ul><li>四台車實際乘員分配與各車領隊。</li><li>蹦蹦車及見晴懷古步道 2027/1/7 實際開放狀況。</li><li>鳩之澤入園、泡湯費用及當日營運資訊。</li><li>逢春園訂房、下午茶與晚餐內容。</li><li>食塘烤魚菜單、價格及團體點餐方式。</li><li>第二天店家營業狀況與落羽松季節景況。</li><li>油資、過路費及停車等費用是否納入總預算。</li></ul></div>
+<div class="card"><h3>更新紀錄</h3><p>第一版：先建立基本架構。待收到烤魚菜單、訂房／預約確認資料及實景照片核對結果後再更新。</p></div>
+</section>
+</main><footer>福祿壽組放鬆之旅 · 宜蘭太平山 2027/01/07–01/08<br>資料以團長最新確認內容為準</footer></div>
+<script>
+const spots=[
+{day:"D1",time:"07:00",name:"板橋集合出發",desc:"四台車集合後出發，集合地點由團長通知。",q:"板橋車站"},
+{day:"D1",time:"08:30",name:"籠丹小籠湯包＋林香游家肉粽",desc:"購買小籠湯包及肉粽外帶；煮玉米、溫泉蛋已取消。",q:"籠丹小籠湯包 宜蘭"},
+{day:"D1",time:"09:00",name:"出發太平山",desc:"依車隊狀況及道路資訊前往太平山。",q:"太平山國家森林遊樂區"},
+{day:"D1",time:"10:00",name:"太平山售票口",desc:"購票及休息；票價與當日開放依官方公告。",q:"太平山國家森林遊樂區售票站"},
+{day:"D1",time:"11:00",name:"蹦蹦車站停車購票",desc:"停車、購票及候車；實際班次與營運狀況需出發前查證。",q:"太平山蹦蹦車站"},
+{day:"D1",time:"11:30",name:"搭乘蹦蹦車",desc:"森林鐵道體驗，依現場公告及票券時間搭乘。",q:"太平山蹦蹦車"},
+{day:"D1",time:"12:00–13:00",name:"見晴懷古步道",desc:"森林鐵道與山林步道景觀；可行走範圍依官方開放公告。",q:"見晴懷古步道"},
+{day:"D1",time:"13:00–14:00",name:"開車前往鳩之澤",desc:"依路況行駛並預留山區移動時間。",q:"鳩之澤溫泉"},
+{day:"D1",time:"14:00–15:10",name:"鳩之澤溫泉",desc:"溫泉放鬆；不安排煮玉米或溫泉蛋。",q:"鳩之澤溫泉"},
+{day:"D1",time:"15:10",name:"出發逢春園",desc:"前往住宿地點。",q:"逢春園 宜蘭"},
+{day:"D1",time:"16:00",name:"逢春園入住及下午茶",desc:"使用團長提供的下午茶照片作參考，實際品項待確認。",q:"逢春園 宜蘭"},
+{day:"D1",time:"18:00",name:"逢春園懷石料理晚餐",desc:"餐點與預約內容待確認。",q:"逢春園 宜蘭"},
+{day:"D2",time:"08:30",name:"逢春園早餐",desc:"早餐內容依住宿安排確認。",q:"逢春園 宜蘭"},
+{day:"D2",time:"10:00",name:"出發大湖風景區",desc:"前往湖畔景觀區。",q:"大湖風景區 宜蘭"},
+{day:"D2",time:"11:30",name:"食塘烤魚午餐",desc:"菜單待團長提供，暫不填寫菜名與價格。",q:"食塘烤魚 宜蘭"},
+{day:"D2",time:"13:30",name:"三星安農溪田心橋落羽松",desc:"落羽松景觀及水岸拍照，當日葉況需再確認。",q:"安農溪田心橋 宜蘭"},
+{day:"D2",time:"15:00",name:"天送埤文青之旅",desc:"車站及周邊街區走訪，並安排三星採買。",q:"天送埤車站 宜蘭"},
+{day:"D2",time:"返程",name:"何家／羅家三星蔥、櫻桃鴨滷味",desc:"採買店家與營業狀況出發前確認；之後返回板橋。",q:"天送埤 宜蘭"}
+];
+const navBtns=[...document.querySelectorAll("nav button")];
+function openTab(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));navBtns.forEach(b=>b.classList.toggle("active",b.dataset.tab===id));window.scrollTo({top:0,behavior:"smooth"})}
+navBtns.forEach(b=>b.addEventListener("click",()=>openTab(b.dataset.tab)));
+document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openTab(b.dataset.open)));
+function maps(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
+function routeUrl(arr){return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(arr[arr.length-1])+"&waypoints="+encodeURIComponent(arr.slice(0,-1).join("|"))}
+function makeTimeline(id,day){document.getElementById(id).innerHTML=spots.filter(s=>s.day===day).map(s=>'<div class="event"><button onclick="spotOpen(\''+s.name.replace(/'/g,"\\'")+'\',\''+s.q.replace(/'/g,"\\'")+'\',\''+s.desc.replace(/'/g,"\\'")+'\')"><span class="time">'+s.time+'</span><strong>'+s.name+'</strong><small>'+s.desc+'</small><br><span class="tag">點擊查看介紹與導航</span></button></div>').join("")}
+makeTimeline("timeline1","D1");makeTimeline("timeline2","D2");
+function spotOpen(name,q,desc){const page=document.getElementById("spots");page.scrollIntoView();openTab("spots");const target=[...document.querySelectorAll("#spotCards .card")].find(c=>c.dataset.name===name);if(target){target.scrollIntoView({behavior:"smooth",block:"center"});target.style.outline="2px solid var(--coral)"}}
+document.getElementById("spotCards").innerHTML=spots.map(s=>'<div class="card" data-name="'+s.name+'"><span class="tag">'+s.day+' · '+s.time+'</span><h3>'+s.name+'</h3><p>'+s.desc+'</p><a class="action" target="_blank" rel="noopener" href="'+maps(s.q)+'">Google Maps 導航 ↗</a></div>').join("");
+const mapGroups={
+all:{title:"全程地點",arr:["板橋集合點","籠丹小籠湯包","林香游家肉粽","太平山國家森林遊樂區","太平山蹦蹦車","見晴懷古步道","鳩之澤溫泉","逢春園","大湖風景區 宜蘭","食塘烤魚 宜蘭","安農溪田心橋","天送埤車站"]},
+d1:{title:"D1 太平山路線",arr:["板橋集合點","籠丹小籠湯包 宜蘭","林香游家肉粽 宜蘭","太平山國家森林遊樂區","太平山蹦蹦車","見晴懷古步道","鳩之澤溫泉","逢春園 宜蘭"]},
+d2:{title:"D2 三星路線",arr:["逢春園 宜蘭","大湖風景區 宜蘭","食塘烤魚 宜蘭","安農溪田心橋 宜蘭","天送埤車站 宜蘭","何家三星蔥 宜蘭","羅家三星蔥 宜蘭","三星櫻桃鴨滷味 宜蘭"]},
+car1:{title:"第 1 車｜獨立導航",arr:["板橋集合點","籠丹小籠湯包 宜蘭","林香游家肉粽 宜蘭","太平山國家森林遊樂區","太平山蹦蹦車","見晴懷古步道","鳩之澤溫泉","逢春園 宜蘭","大湖風景區 宜蘭","食塘烤魚 宜蘭","安農溪田心橋 宜蘭","天送埤車站 宜蘭"]},
+car2:{title:"第 2 車｜獨立導航",arr:["板橋集合點","籠丹小籠湯包 宜蘭","林香游家肉粽 宜蘭","太平山國家森林遊樂區","太平山蹦蹦車","見晴懷古步道","鳩之澤溫泉","逢春園 宜蘭","大湖風景區 宜蘭","食塘烤魚 宜蘭","安農溪田心橋 宜蘭","天送埤車站 宜蘭"]},
+car3:{title:"第 3 車｜獨立導航",arr:["板橋集合點","籠丹小籠湯包 宜蘭","林香游家肉粽 宜蘭","太平山國家森林遊樂區","太平山蹦蹦車","見晴懷古步道","鳩之澤溫泉","逢春園 宜蘭","大湖風景區 宜蘭","食塘烤魚 宜蘭","安農溪田心橋 宜蘭","天送埤車站 宜蘭"]},
+car4:{title:"第 4 車｜獨立導航",arr:["板橋集合點","籠丹小籠湯包 宜蘭","林香游家肉粽 宜蘭","太平山國家森林遊樂區","太平山蹦蹦車","見晴懷古步道","鳩之澤溫泉","逢春園 宜蘭","大湖風景區 宜蘭","食塘烤魚 宜蘭","安農溪田心橋 宜蘭","天送埤車站 宜蘭"]}
+};
+function renderMap(key){const g=mapGroups[key];document.getElementById("mapContent").innerHTML='<div class="map-panel"><h3>'+g.title+'</h3><div class="route">'+g.arr.map((x,i)=>'<span>'+(i+1)+'. '+x+'</span>').join(" → ")+'</div><a class="action p" target="_blank" rel="noopener" href="'+routeUrl(g.arr)+'">開啟 Google Maps 路線導航 ↗</a><p class="muted">請依 Google Maps 當下路況與道路管制調整；長途多站導航可分段開啟。</p></div>'+g.arr.map((x,i)=>'<div class="card"><b>'+(i+1)+'. '+x+'</b><br><a class="action" target="_blank" rel="noopener" href="'+maps(x)+'">單點導航 ↗</a></div>').join("")}
+document.querySelectorAll("[data-map]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-map]").forEach(x=>x.classList.toggle("active",x===b));renderMap(b.dataset.map)}));renderMap("all");
+const checks=["保暖外套、發熱衣","防滑好走的鞋","雨衣或折疊傘","泳衣／泡湯用品","毛巾、盥洗用品","手機、充電器、行動電源","水壺、個人藥品","相機／手機拍照用品","個人證件與現金"];
+document.getElementById("checklist").innerHTML=checks.map((x,i)=>'<label><input type="checkbox" data-check="'+i+'"><span>'+x+'</span></label>').join("");
+function updateProgress(){const all=[...document.querySelectorAll("[data-check]")],n=all.filter(x=>x.checked).length;document.getElementById("progress").textContent="完成 "+n+" / "+all.length+" 項";document.getElementById("bar").style.width=(n/all.length*100)+"%"}document.querySelectorAll("[data-check]").forEach(x=>x.addEventListener("change",updateProgress));
+let expenses=JSON.parse(localStorage.getItem("taipingshanExpenses")||"[]");function renderExpenses(){document.getElementById("expenseList").innerHTML=expenses.map((x,i)=>'<div class="expense"><span>'+x.name+'</span><b>NT$'+x.amount.toLocaleString("zh-TW")+'</b><button data-del="'+i+'">刪除</button></div>').join("");document.getElementById("expenseTotal").textContent="NT$"+expenses.reduce((a,x)=>a+x.amount,0).toLocaleString("zh-TW");document.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",()=>{expenses.splice(+b.dataset.del,1);saveExpenses()}))}function saveExpenses(){localStorage.setItem("taipingshanExpenses",JSON.stringify(expenses));renderExpenses()}document.getElementById("addExpense").addEventListener("click",()=>{const name=document.getElementById("expenseName").value.trim(),amount=Number(document.getElementById("expenseAmt").value);if(!name||!amount||amount<0)return;expenses.push({name,amount});document.getElementById("expenseName").value="";document.getElementById("expenseAmt").value="";saveExpenses()});renderExpenses();
+</script></body></html>
