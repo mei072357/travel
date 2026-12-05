@@ -42,6 +42,24 @@ footer{text-align:center;padding:24px;color:#968980;font-size:11px}
 .finance-table td:last-child,.finance-table th:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.finance-table tfoot td{font-weight:900;background:#fff6df}
 .finance-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.finance-kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}.finance-kpi b{display:block;font-size:19px;margin-top:3px;font-variant-numeric:tabular-nums}.finance-kpi small{font-size:11px;color:var(--muted)}
 .cancel-row{color:#9b8f84;background:#f8f5f1}@media(min-width:700px){.detail-modal{align-items:center}.detail-sheet{border-radius:30px;max-height:88vh}.detail-body{padding:22px 24px 30px}}
+
+/* 支出表手機版：每筆費用以卡片顯示，預估與實際金額並排可見 */
+@media(max-width:699px){
+#budget .finance-table{min-width:0!important;width:100%;display:block;font-size:14px}
+#budget .finance-table thead{display:none}
+#budget .finance-table tbody{display:block;width:100%}
+#budget .finance-table tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 8px;border:1px solid #eee6de;border-radius:14px;margin:8px 0;background:#fff}
+#budget .finance-table tbody td{display:block;border:0;padding:5px 4px;text-align:left!important;white-space:normal!important;min-width:0}
+#budget .finance-table tbody td:nth-child(1){grid-column:1 / -1;font-weight:800;font-size:14px}
+#budget .finance-table tbody td:nth-child(2){grid-column:1 / -1;font-size:11px;color:#777}
+#budget .finance-table tbody td:nth-child(3)::before{content:'預估支出：';font-size:12px;font-weight:700;color:#555}
+#budget .finance-table tbody td:nth-child(4)::before{content:'實際支出：';font-size:12px;font-weight:700;color:#555}
+#budget .finance-table tbody td:nth-child(3),#budget .finance-table tbody td:nth-child(4){background:#fff8e9;border-radius:9px;padding:8px}
+#budget .finance-table tbody td:nth-child(4) input{width:100%!important;box-sizing:border-box}
+#budget .finance-table tfoot{display:block}
+#budget .finance-table tfoot tr{display:grid;grid-template-columns:1fr 1fr}
+#budget .finance-table tfoot td{display:block;padding:8px;text-align:left!important}
+}
 </style>
 </head>
 <body><div class="shell">
