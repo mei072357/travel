@@ -174,7 +174,7 @@ document.getElementById("detailClose").addEventListener("click",closeDetail);
 document.getElementById("detailModal").addEventListener("click",e=>{if(e.target.id==="detailModal")closeDetail();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDetail();});
 
-document.getElementById("spotCards").innerHTML=spots.map(s=>'<div class="card" data-name="'+s.name+'"><span class="tag">'+s.day+' · '+s.time+'</span><h3>'+s.name+'</h3><p>'+s.desc+'</p><button class="action p" onclick="spotOpen(\''+s.name.replace(/\'/g,"\\\\\'")+\'\',\''+s.q.replace(/\'/g,"\\\\\'")+\'\',\''+s.desc.replace(/\'/g,"\\\\\'")+\'\')">景點小故事 ↗</button><a class="action" target="_blank" rel="noopener" href="'+maps(s.q)+'">Google Maps 導航 ↗</a></div>').join("");
+document.getElementById("spotCards").innerHTML=spots.map((s,i)=>'<div class="card" data-name="'+s.name+'"><span class="tag">'+s.day+' · '+s.time+'</span><h3>'+s.name+'</h3><p>'+s.desc+'</p><button class="action p" data-spot-index="'+i+'">景點小故事 ↗</button><a class="action" target="_blank" rel="noopener" href="'+maps(s.q)+'">Google Maps 導航 ↗</a></div>').join("");document.querySelectorAll("[data-spot-index]").forEach(b=>b.addEventListener("click",()=>{const s=spots[Number(b.dataset.spotIndex)];spotOpen(s.name,s.q,s.desc)}));
 const mapGroups={
 all:{title:"全程地點",arr:["板橋集合點","籠丹小籠湯包","林香游家肉粽","太平山國家森林遊樂區","太平山蹦蹦車","見晴懷古步道","鳩之澤溫泉","逢春園","大湖風景區 宜蘭","食塘烤魚 宜蘭","安農溪田心橋","天送埤車站"]},
 d1:{title:"D1 太平山路線",arr:["板橋集合點","籠丹小籠湯包 宜蘭","林香游家肉粽 宜蘭","太平山國家森林遊樂區","太平山蹦蹦車","見晴懷古步道","鳩之澤溫泉","逢春園 宜蘭"]},
