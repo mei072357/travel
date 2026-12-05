@@ -138,8 +138,43 @@ function maps(q){return "https://www.google.com/maps/search/?api=1&query="+encod
 function routeUrl(arr){return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(arr[arr.length-1])+"&waypoints="+encodeURIComponent(arr.slice(0,-1).join("|"))}
 function makeTimeline(id,day){document.getElementById(id).innerHTML=spots.filter(s=>s.day===day).map(s=>'<div class="event"><button onclick="spotOpen(\''+s.name.replace(/'/g,"\\'")+'\',\''+s.q.replace(/'/g,"\\'")+'\',\''+s.desc.replace(/'/g,"\\'")+'\')"><span class="time">'+s.time+'</span><strong>'+s.name+'</strong><small>'+s.desc+'</small><br><span class="tag">點擊查看介紹與導航</span></button></div>').join("")}
 makeTimeline("timeline1","D1");makeTimeline("timeline2","D2");
-function spotOpen(name,q,desc){const page=document.getElementById("spots");page.scrollIntoView();openTab("spots");const target=[...document.querySelectorAll("#spotCards .card")].find(c=>c.dataset.name===name);if(target){target.scrollIntoView({behavior:"smooth",block:"center"});target.style.outline="2px solid var(--coral)"}}
-document.getElementById("spotCards").innerHTML=spots.map(s=>'<div class="card" data-name="'+s.name+'"><span class="tag">'+s.day+' · '+s.time+'</span><h3>'+s.name+'</h3><p>'+s.desc+'</p><a class="action" target="_blank" rel="noopener" href="'+maps(s.q)+'">Google Maps 導航 ↗</a></div>').join("");
+
+const storyDetails={
+"板橋集合出發":["🚗","集合與交通","四車一起出發，開始福祿壽放鬆之旅","16 位團員分乘 4 台車，從板橋集合後一起前往宜蘭山區。出發前確認每車乘員、駕駛、聯絡方式與行李，讓旅程從整隊順利開始。","四車同行；每車可獨立開啟 Google Maps 導航，但網站不提供車輛即時定位追蹤。","出發前確認油量、ETC、手機電量與車用充電線。","集合及車程依團長通知和當日路況調整。","團長提供的本次行程資料。"],
+"籠丹小籠湯包＋林香游家肉粽":["🥟","早餐外帶","先買早餐，再慢慢進入山林","1 月 7 日早上安排購買籠丹小籠湯包，並順路到林香游家肉粽外帶肉粽。早餐先準備好，車隊上山途中就能方便用餐。","團長上傳的肉粽菜單照片可辨識蛋黃粽、豬肉粽、麻油雞腿粽及素食粽；實際供應和售價仍以店家當天為準。","先統計葷素及各品項數量；籠丹店家地址、營業時間與大量外帶預訂仍待確認。","08:30 採買；取餐時間待店家確認。","團長提供行程與肉粽菜單照片。"],
+"出發太平山":["🌲","山區交通","沿山路進入太平山森林遊樂區","太平山位於宜蘭大同鄉山區，園區道路有彎道、坡度及天候變化。這段路程讓大家從城市慢慢進入森林環境，也要預留山區交通時間。","主要經宜蘭或羅東方向接台 7 線、台 7 甲線及宜專一線；以當日導航、交通管制及道路公告為準。","山區可能起霧、降雨或路面濕滑；四車保持安全距離，不為跟車超速。","09:00 預計出發，車程依路況調整。","團長行程及太平山園區交通資訊。"],
+"太平山售票口":["🎟️","森林遊樂區","入園前先休息、購票與整隊","太平山曾是重要林業基地，現在是以森林、步道、林業歷史與山區景觀為特色的森林遊樂區。入園後各景點分散，先在入口整隊能讓後續行程更順。","本次 Excel 以 150 元 × 16 人估算門票 2,400 元；實際票種、票價與入園規定以出發日公告為準。","先如廁、購票、確認蹦蹦車與步道當日營運，再安排進園動線。","10:00 預計購票及休息。","團長費用 Excel；實際票價待官方公告確認。"],
+"蹦蹦車站停車購票":["🚂","林業鐵道文化","從舊運材鐵道認識太平山","蹦蹦車源自太平山林場的山地運材軌道車。昔日鐵道服務林業運輸，後來部分路線整理成觀光體驗，留下台灣林業發展的重要記憶。","車站、軌道、車廂及山林景色是主要看點；現行路線與班次依官方公告。","官方營運狀態可能調整，2027/1/7 路線、售票及班次需出發前再查。","11:00 停車、購票及候車。","林業保育署太平山蹦蹦車官方介紹；營運資訊待更新。"],
+"搭乘蹦蹦車":["🚂","森林鐵道體驗","搭上開放式車廂，穿梭山林鐵道","蹦蹦車保留開放式車廂特色，乘坐時可以近距離感受森林氣息、鐵道彎道與山區景觀。它不只是交通體驗，也是一段林業歷史的延續。","舊運材軌道車整理後成為森林鐵道觀光體驗；實際乘車路段依當日營運。","不要將身體探出車外；依票券時間和現場人員指示乘車。Excel 以 80 元 × 16 人估算 1,280 元，非 2027 年確認票價。","11:30 預計搭乘，時間依當日班次。","團長費用 Excel；營運資訊待官方確認。"],
+"見晴懷古步道":["🌿","森林步道・林業遺跡","沿著舊運材軌道，走進雲霧森林","見晴懷古步道由太平山舊運材軌道部分路段整建而成。步道可見蜿蜒鐵道、木馬與林業遺跡；雲霧、苔蘚和森林光影讓舊軌道呈現靜謐的山林景色。","步道沿舊鐵道建置，原有長度及開放範圍會因橋台、步道安全維護而變動。","步道濕滑，穿防滑鞋並遵守封閉標示；2027/1/7 可走範圍出發前查官方公告。","行程暫排 12:00–13:00，依實際開放路段調整。","林業保育署太平山見晴懷古步道介紹；當日開放狀態待查。"],
+"開車前往鳩之澤":["🚗","山區交通","沿園區道路前往溫泉谷地","鳩之澤位於太平山園區內，從森林步道前往溫泉區需沿山區道路移動。路程中留意山勢、霧氣及路面狀況，四車要留足整隊時間。","山區道路與園區據點分散，移動時間以當日路況和道路管制為準。","四車保持安全距離；遇濃霧、落石或單線管制，依現場人員指揮。","13:00–14:00 預留行車時間。","團長提供行程；道路資訊出發前確認。"],
+"鳩之澤溫泉":["♨️","溫泉・自然景觀","在森林溪谷裡享受溫泉放鬆","鳩之澤位於太平山園區的溪谷環境中，周邊有山林、溪流與自然景觀。安排在步道後泡湯，讓團員放慢節奏、舒緩旅途疲勞。","園區有露天溫泉 SPA 等設施；實際開放區域、泉質資訊及使用規則依官方當日公告。","本次不安排煮溫泉蛋或玉米，原估 700 元已扣除。泳衣、泳帽規定及泡湯費用出發前確認。","14:00–15:10，預留約 70 分鐘。","團長行程與費用 Excel；營運資訊待官方確認。"],
+"出發逢春園":["🚗","交通・住宿","離開山區，前往玉蘭山居","從太平山山區返回大同鄉玉蘭一帶，準備入住逢春園。抵達後不再安排密集景點，留給團員休息、下午茶與晚餐。","逢春園住宿地址及電話以旅宿業者和訂房確認資料為準。","四車抵達先確認停車、房間分配、行李及入住流程。","15:10 預計出發，16:00 入住。","團長行程；住宿細節待業者確認。"],
+"逢春園入住及下午茶":["🍵","住宿・下午茶","把山林午後留給下午茶與庭園","逢春園位於宜蘭大同鄉玉蘭一帶，安排入住後享用下午茶。團長提供的參考照片可見糕點、甜點與水果擺盤，實際供應品項仍以當日業者提供為準。","本次 16:00 入住及下午茶；房型、設施、餐點及是否含在住宿方案中待確認。","確認 16 人房型分配、下午茶預約及停車位置。","16:00 入住與下午茶。","團長提供行程及下午茶影片截圖；住宿內容待業者確認。"],
+"逢春園懷石料理晚餐":["🍱","晚餐・住宿餐食","在山居夜色中享用晚餐","第一晚安排在住宿地點用晚餐，減少夜間四車再外出找餐廳的麻煩，也讓團員能在同一地點交流與休息。","晚餐時間暫排 18:00；餐點名稱、套餐內容、價格及預約狀態待逢春園確認。","確認 16 人桌數、素食需求、用餐時間及訂金是否折抵餐費。","18:00 預計晚餐。","團長行程及費用 Excel；餐食資訊待業者確認。"],
+"逢春園早餐":["☕","早餐・住宿餐食","第二天先享用早餐，再悠閒出發","第二天早上先在住宿地點吃早餐、整隊與退房，再前往大湖風景區及三星一帶，避免一早就趕路。","早餐是否包含於住宿、供應時間及餐點內容待業者確認。","確認 16 人早餐安排、退房時間及行李裝車。","08:30 預計早餐。","團長行程；早餐資訊待業者確認。"],
+"出發大湖風景區":["🚗","交通","從山居出發，前往湖畔景觀","第二天上午安排大湖風景區作為輕鬆的自然景點，先散步、看湖景與拍照，再接午餐。","目前需確認團長指的是宜蘭員山鄉大湖風景遊樂區；地址、現有設施及停車狀況待核實。","導航地點與停留內容確認後再定案，避免前往同名地點。","10:00 預計出發。","團長行程；景點地址及設施待確認。"],
+"食塘烤魚午餐":["🐟","團體午餐","16 人一起享用烤魚午餐","第二天 11:30 安排食塘烤魚作為團體午餐，讓四車團員會合用餐。這一站以多人點餐、菜單與預算為重點，不另做九宮格拍照圖卡。","菜單、魚種、料理方式、品項名稱、價格及低消待團長提供菜單後補齊；目前 Excel 暫列整桌 9,000 元預估。","菜單到手後核對 16 人份量、桌數、點餐預算與是否需預約，不先猜菜名。","11:30 預計午餐。","團長行程及費用 Excel；菜單待補。"],
+"三星安農溪田心橋落羽松":["🍂","河岸自然景觀","沿著安農溪，欣賞冬日落羽松","安農溪沿岸是三星鄉的河岸休憩景觀。田心橋周邊落羽松在季節轉換時會由綠轉黃橙，若水面平靜，樹影倒映也很適合拍照。","落羽松葉色受季節、氣候及當年狀況影響；本次 1 月安排在冬季觀賞期附近，但實際葉況不保證。","停車依現場規定；勿踏入農田或站在車道拍照，拍攝時留意河岸安全。","13:30 預計抵達，依現場停留。","團長行程；實景與葉況出發前核對。"],
+"天送埤文青之旅":["🚉","歷史建築・林業鐵道","走進木造天送埤車站，回望林場年代","天送埤車站是太平山森林鐵道平原段的重要節點，與昔日林場運材及木材轉運歷史有關。舊站木造建築、候車空間與周邊街區，讓旅人感受老車站的生活記憶。","車站歷史、建築及現場可參觀範圍依文化資產及地方旅遊資料；實際營運以現場公告。","車站與街區適合慢慢走、拍團體照及在地採買；留意車輛出入。","15:00 預計走訪，並安排三星採買。","團長行程；景點文化資料待官方來源補核。"],
+"何家／羅家三星蔥、櫻桃鴨滷味":["🛍️","在地採買","把三星在地味道帶回家","三星以蔥等在地農產聞名，本次列入何家三星蔥、羅家三星蔥及櫻桃鴨滷味，讓團員依個人喜好採買。","店家地址、分店、營業時間、商品供應與價格待出發前確認。","四車先約好集合點和採買時間；生鮮及熟食注意保冷與車內保存。","天送埤行程後安排採買，依店家營業及返程狀況調整。","團長提供購物清單；店家資訊待確認。"]
+};
+function spotOpen(name,q,desc){
+ const d=storyDetails[name]||["📍","行程地點",name,desc||"本地點已列入旅程行程。","詳細特色及營運資訊待確認。","出發前確認交通及現場公告。","依每日行程安排。","團長提供的行程資料。"];
+ const modal=document.getElementById("detailModal");
+ document.getElementById("detailIcon").textContent=d[0];
+ document.getElementById("detailTitle").textContent=d[2];
+ document.getElementById("detailDate").textContent=(spots.find(x=>x.name===name)?.day||"旅程")+"・"+d[1];
+ const map="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q||name);
+ document.getElementById("detailBody").innerHTML='<div class="story-card"><div class="story-kicker"><span>🍃 這一站的小故事</span><span class="tag">'+d[1]+'</span></div><h3 class="story-title">'+d[2]+'</h3><div class="story-copy">'+d[3]+'</div><div class="story-note">☀ '+d[4]+'</div><div class="detail-source">▸ 資料來源／核實狀態：'+d[7]+'；實際營運、票價及開放狀況出發前再確認。</div></div><div class="detail-section"><h3>🌿 特色與前往理由</h3><p>'+d[4]+'</p></div><div class="detail-section"><h3>📌 停留與注意事項</h3><p><b>預計停留：</b>'+d[6]+'</p><p>'+d[5]+'</p></div><div class="detail-links"><a target="_blank" rel="noopener" href="'+map+'">Google Maps 導航 ↗</a></div>';
+ modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+}
+function closeDetail(){const m=document.getElementById("detailModal");m.classList.remove("open");m.setAttribute("aria-hidden","true");document.body.style.overflow="";}
+document.getElementById("detailClose").addEventListener("click",closeDetail);
+document.getElementById("detailModal").addEventListener("click",e=>{if(e.target.id==="detailModal")closeDetail();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDetail();});
+
+document.getElementById("spotCards").innerHTML=spots.map(s=>'<div class="card" data-name="'+s.name+'"><span class="tag">'+s.day+' · '+s.time+'</span><h3>'+s.name+'</h3><p>'+s.desc+'</p><button class="action p" onclick="spotOpen(\''+s.name.replace(/\'/g,"\\\\\'")+\'\',\''+s.q.replace(/\'/g,"\\\\\'")+\'\',\''+s.desc.replace(/\'/g,"\\\\\'")+\'\')">景點小故事 ↗</button><a class="action" target="_blank" rel="noopener" href="'+maps(s.q)+'">Google Maps 導航 ↗</a></div>').join("");
 const mapGroups={
 all:{title:"全程地點",arr:["板橋集合點","籠丹小籠湯包","林香游家肉粽","太平山國家森林遊樂區","太平山蹦蹦車","見晴懷古步道","鳩之澤溫泉","逢春園","大湖風景區 宜蘭","食塘烤魚 宜蘭","安農溪田心橋","天送埤車站"]},
 d1:{title:"D1 太平山路線",arr:["板橋集合點","籠丹小籠湯包 宜蘭","林香游家肉粽 宜蘭","太平山國家森林遊樂區","太平山蹦蹦車","見晴懷古步道","鳩之澤溫泉","逢春園 宜蘭"]},
