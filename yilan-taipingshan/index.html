@@ -25,6 +25,23 @@ input,select{border:1px solid var(--line);border-radius:11px;padding:9px;backgro
 footer{text-align:center;padding:24px;color:#968980;font-size:11px}
 @media(min-width:650px){main{padding:20px}.timeline{max-width:780px}.grid{gap:13px}}
 @media(max-width:390px){.stats{gap:5px}.stat{padding:7px 4px}.stat b{font-size:14px}.row{grid-template-columns:1fr 72px 60px}}
+
+.detail-modal{position:fixed;inset:0;z-index:40;background:#332b2788;display:none;align-items:flex-end;justify-content:center;padding:10px}
+.detail-modal.open{display:flex}.detail-sheet{width:min(760px,100%);max-height:93vh;overflow:auto;background:var(--bg);border:3px solid var(--ink);border-radius:30px 30px 22px 22px;box-shadow:9px 10px 0 #3e3a39;overscroll-behavior:contain}
+.detail-head{position:relative;padding:25px 22px 22px;background:#b9d9a8;border-bottom:3px solid var(--ink)}
+.detail-head .detail-icon{display:inline-grid;place-items:center;width:52px;height:52px;border:2px solid var(--ink);border-radius:18px;background:#fffdf7;font-size:24px;margin-bottom:16px}
+.detail-close{position:absolute;right:16px;top:16px;width:42px;height:42px;border:2px solid var(--ink);border-radius:50%;background:#fffdf7;color:var(--ink);font-size:22px}
+.detail-head h2{font-size:clamp(23px,5vw,32px);margin:0 52px 6px 0;line-height:1.35}.detail-date{font-size:13px;color:#5d5b4f}
+.detail-body{padding:18px 16px 28px}.story-card{background:#f2f5e9;border:3px solid var(--ink);border-radius:24px;padding:17px;margin:6px 0 18px;box-shadow:3px 4px 0 #3e3a3918}
+.story-kicker{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#69715d;font-size:12px;margin-bottom:13px}
+.story-title{font-size:21px;line-height:1.5;margin:0 0 10px}.story-copy{font-size:14px;line-height:2;color:#625e56}.story-note{border-top:1px dashed #c9c9b5;margin-top:14px;padding-top:12px;font-size:13px;color:#666b5b}
+.detail-section{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px;margin:12px 0}.detail-section h3{font-size:15px;margin-bottom:7px}.detail-section p,.detail-section li{font-size:13px;line-height:1.8}
+.detail-links{display:flex;flex-wrap:wrap;gap:7px}.detail-links a{display:inline-block;text-decoration:none;border-radius:22px;background:#e4f0e8;color:#315943;padding:9px 13px;font-size:12px;font-weight:800}.detail-links a.secondary{background:#fbe6e1;color:#704b43}
+.detail-source{font-size:11px;color:#8a8178;margin-top:10px}.finance-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.finance-table th,.finance-table td{padding:9px 7px;border-bottom:1px solid #eee6de;text-align:left;vertical-align:top}.finance-table th{background:#f6efe7;font-size:12px}
+.finance-table td:last-child,.finance-table th:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.finance-table tfoot td{font-weight:900;background:#fff6df}
+.finance-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.finance-kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}.finance-kpi b{display:block;font-size:19px;margin-top:3px;font-variant-numeric:tabular-nums}.finance-kpi small{font-size:11px;color:var(--muted)}
+.cancel-row{color:#9b8f84;background:#f8f5f1}@media(min-width:700px){.detail-modal{align-items:center}.detail-sheet{border-radius:30px;max-height:88vh}.detail-body{padding:22px 24px 30px}}
 </style>
 </head>
 <body><div class="shell">
@@ -85,16 +102,13 @@ footer{text-align:center;padding:24px;color:#968980;font-size:11px}
 </section>
 
 <section class="page" id="prep"><h2>🎒 行前準備</h2><p class="sub">勾選只保存在目前這台手機的瀏覽器，不會自動同步給團員。</p><div class="card"><h3>衣物與用品</h3><div class="checklist" id="checklist"></div><p class="muted" id="progress">完成 0 項</p><div style="height:8px;background:#eee;border-radius:20px;overflow:hidden"><div id="bar" style="height:8px;width:0;background:#91b69b"></div></div></div></section>
-<section class="page" id="budget"><h2>💰 預算與記帳</h2><p class="sub">團長可在此裝置記錄支出；本版記帳存在目前瀏覽器，不會自動同步到團員手機。要讓團員看到更新後金額，請由團長更新網站內容。</p>
-<div class="card"><h3>預算基準</h3><p>預計 16 人同行；每人預算原則依團長提供試算表核對。表內舊試算金額待重新核算確認，暫不當作最終收費。</p><div class="grid"><div class="pill">人數<br><b>16 人</b></div><div class="pill">車輛<br><b>4 台</b></div></div></div>
-<div class="card"><h3>支出輸入（本機暫存）</h3><div class="row"><input id="expenseName" placeholder="支出項目"><input id="expenseAmt" type="number" min="0" placeholder="金額"><button class="action p" id="addExpense">新增</button></div><div id="expenseList"></div><p>累計支出：<span class="total" id="expenseTotal">NT$0</span></p><p class="muted">團長正式公布費用請更新網站的預算資料；本機暫存不會成為團員共同帳本。</p></div>
-</section>
+<section class="page" id="budget"><h2>💰 團體收支與預估分攤</h2><p class="sub">依團長提供的「太平山費用.xlsx」逐項整理。所有金額先列為預估／規劃金額，不代表最終實際結帳。</p><div class="finance-kpis"><div class="finance-kpi pink"><small>預估收入合計</small><b>NT$63,849</b></div><div class="finance-kpi yellow"><small>目前預估支出（已扣除取消項目）</small><b>NT$61,280</b></div><div class="finance-kpi mint"><small>預估結餘</small><b>NT$2,569</b></div><div class="finance-kpi blue"><small>共同費用 ÷ 16 人</small><b>NT$3,830／人</b></div></div><div class="card"><h3>一、預估收入明細</h3><table class="finance-table"><thead><tr><th>日期／項目</th><th>計算方式</th><th>金額</th></tr></thead><tbody><tr><td>11/11 團員訂金</td><td>16 人 × 2,000</td><td>32,000</td></tr><tr><td>12/2 團隊獎金</td><td>Excel 原始紀錄</td><td>21,849</td></tr><tr><td>1/6 五位眷屬款</td><td>5 人 × 2,000</td><td>10,000</td></tr></tbody><tfoot><tr><td colspan="2">預估收入合計</td><td>63,849</td></tr></tfoot></table><p class="muted">款項是否已全數收妥，依團長實際收款紀錄再更新；此處先照 Excel 金額列示。</p></div><div class="card"><h3>二、預估支出明細</h3><table class="finance-table"><thead><tr><th>日期／項目</th><th>計算方式</th><th>預估金額</th></tr></thead><tbody><tr><td>逢春園訂金</td><td>Excel 原始紀錄</td><td>7,600</td></tr><tr><td>全聯零食</td><td>整團預估</td><td>3,000</td></tr><tr><td>太平山門票</td><td>150 × 16 人</td><td>2,400</td></tr><tr><td>太平山停車</td><td>100 × 4 台車</td><td>400</td></tr><tr><td>蹦蹦車</td><td>80 × 16 人</td><td>1,280</td></tr><tr><td>鳩之澤 SPA</td><td>350 × 16 人</td><td>5,600</td></tr><tr><td>逢春園住宿餘款</td><td>Excel 原始餘款</td><td>32,000</td></tr><tr><td>1/8 食塘烤魚午餐</td><td>整桌預估，菜單待補</td><td>9,000</td></tr><tr class="cancel-row"><td>溫泉蛋與玉米（已取消）</td><td>原表 700 元，不納入現行預算</td><td>0</td></tr></tbody><tfoot><tr><td colspan="2">目前預估支出合計</td><td>61,280</td></tr></tfoot></table><div class="notice">住宿核對：逢春園訂金 7,600 元＋住宿餘款 32,000 元＝住宿總額 39,600 元，與 Excel 備註「5,100×6＋9,000」一致；訂金和餘款分列，已包含在支出合計，不重複計算。</div><p class="muted">原 Excel 支出合計 61,980 元含「溫泉蛋與玉米 700 元」。依團長後續取消決定，現行預估支出扣除 700 元，調整為 61,280 元。停車費依項目文字 100 元 × 4 台車計 400 元。</p></div><div class="card"><h3>三、16 人共同分攤與 11 人補助</h3><div class="finance-kpis"><div class="finance-kpi"><small>共同預估支出 ÷ 全體 16 人</small><b>NT$3,830／人</b></div><div class="finance-kpi"><small>補助 13,364 ÷ 11 位符合資格者</small><b>約 NT$1,215／人</b></div></div><ul class="list"><li>全團共同預估支出 61,280 元，依 <b>16 人</b>平均分攤，每人 3,830 元。</li><li><b>11 人有補助資格</b>，另外 5 人為眷屬；補助池 13,364 元只由 11 位符合資格者分攤，13,364 ÷ 11 = 1,214.91 元／人（約 1,215 元）。</li><li>五位眷屬不列入 11 人補助分攤；共同費用的分母仍為 16 人。</li></ul><div class="notice">Excel 另列「11 人每人退 1,330 元」及「獎金 13,364 ÷ 11、1,214、116」備註。這筆退款先獨立列為待確認，不併入上方收入或支出，以免重複計算。</div></div><div class="card"><h3>四、實際收支</h3><p>目前全部列示為預估金額；實際收款、付款完成後，再由團長提供實際金額更新，屆時會分開顯示預估與實際差額。</p><span class="tag pending">實際結帳金額待更新</span></div></section>
 <section class="page" id="leader"><h2>📣 團長提醒</h2>
 <div class="card"><h3>團長統一更新</h3><p>團員不需登入或輸入資料。團長更新網站後，所有團員重新開啟同一網址即可看到最新行程及費用內容。</p></div>
 <div class="card"><h3>待確認事項</h3><ul><li>四台車實際乘員分配與各車領隊。</li><li>蹦蹦車及見晴懷古步道 2027/1/7 實際開放狀況。</li><li>鳩之澤入園、泡湯費用及當日營運資訊。</li><li>逢春園訂房、下午茶與晚餐內容。</li><li>食塘烤魚菜單、價格及團體點餐方式。</li><li>第二天店家營業狀況與落羽松季節景況。</li><li>油資、過路費及停車等費用是否納入總預算。</li></ul></div>
 <div class="card"><h3>更新紀錄</h3><p>第一版：先建立基本架構。待收到烤魚菜單、訂房／預約確認資料及實景照片核對結果後再更新。</p></div>
 </section>
-</main><footer>福祿壽組放鬆之旅 · 宜蘭太平山 2027/01/07–01/08<br>資料以團長最新確認內容為準</footer></div>
+</main><div class="detail-modal" id="detailModal" aria-hidden="true"><div class="detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle"><header class="detail-head"><span class="detail-icon" id="detailIcon">🌿</span><button class="detail-close" id="detailClose" aria-label="關閉">×</button><h2 id="detailTitle"></h2><div class="detail-date" id="detailDate"></div></header><div class="detail-body" id="detailBody"></div></div></div><footer>福祿壽組放鬆之旅 · 宜蘭太平山 2027/01/07–01/08<br>資料以團長最新確認內容為準</footer></div>
 <script>
 const spots=[
 {day:"D1",time:"07:00",name:"板橋集合出發",desc:"四台車集合後出發，集合地點由團長通知。",q:"板橋車站"},
